@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عظماء سوريا عبر التاريخ</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #1A5C2A;
+    --green-light: #2E8B47;
+    --red: #8B1A1A;
+    --red-light: #C0392B;
+    --black: #0A0A0A;
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --dark: #080C08;
+    --dark2: #0F150F;
+    --dark3: #151F15;
+    --text: #E8F0E8;
+    --text-muted: #7A9A7A;
+    --med: #2E8B57;
+    --sci: #2E6DA4;
+    --pol: #8B2E2E;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Cairo', sans-serif;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 15% 40%, rgba(26,92,42,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 85% 70%, rgba(139,26,26,0.06) 0%, transparent 45%),
+      radial-gradient(ellipse at 50% 10%, rgba(201,168,76,0.04) 0%, transparent 40%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 70px 20px 50px;
+    overflow: hidden;
+  }
+
+  /* Syrian flag stripes top */
+  .flag-stripe {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: linear-gradient(90deg,
+      var(--green-light) 0%, var(--green-light) 33%,
+      #fff 33%, #fff 34%,
+      var(--red-light) 34%, var(--red-light) 66%,
+      #fff 66%, #fff 67%,
+      var(--green-light) 67%, var(--green-light) 100%
+    );
+    opacity: 0.6;
+  }
+
+  .hero-emblem {
+    font-size: 64px;
+    display: block;
+    margin-bottom: 16px;
+    animation: float 4s ease-in-out infinite;
+    filter: drop-shadow(0 0 24px rgba(201,168,76,0.4));
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .hero-stars {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 10px 0;
+    font-size: 1.2rem;
+    color: rgba(201,168,76,0.5);
+    letter-spacing: 10px;
+  }
+
+  .hero-line {
+    width: 220px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--green-light), var(--gold), var(--red-light), transparent);
+    margin: 16px auto;
+  }
+
+  .hero h1 {
+    font-family: 'Amiri', serif;
+    font-size: clamp(2.4rem, 7vw, 4.8rem);
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold), #8B6914);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.2;
+    letter-spacing: 2px;
+  }
+
+  .hero-sub {
+    font-size: 1rem;
+    color: var(--text-muted);
+    margin-top: 14px;
+    letter-spacing: 4px;
+    font-weight: 300;
+  }
+
+  /* ─── FILTER ─── */
+  .filter-bar {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    padding: 10px 26px;
+    border-radius: 2px;
+    border: 1px solid rgba(201,168,76,0.25);
+    background: transparent;
+    color: var(--text-muted);
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .filter-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.3s ease;
+    z-index: -1;
+  }
+
+  .filter-btn:hover::before, .filter-btn.active::before {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .filter-btn:hover, .filter-btn.active {
+    color: var(--dark);
+    border-color: var(--gold);
+  }
+
+  /* ─── TICKER ─── */
+  .quote-band {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid rgba(201,168,76,0.1);
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+    overflow: hidden;
+    padding: 12px 0;
+    background: rgba(201,168,76,0.02);
+  }
+
+  .quote-scroll {
+    display: flex;
+    gap: 70px;
+    animation: scroll 32s linear infinite;
+    white-space: nowrap;
+  }
+
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  .quote-item {
+    font-family: 'Amiri', serif;
+    font-size: 0.92rem;
+    color: rgba(201,168,76,0.45);
+    letter-spacing: 2px;
+  }
+
+  .quote-item span { color: rgba(46,139,71,0.4); margin: 0 14px; }
+
+  /* ─── GRID ─── */
+  .grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2px;
+    padding: 20px 22px 70px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  /* ─── CARD ─── */
+  .card {
+    background: linear-gradient(145deg, var(--dark2), var(--dark3));
+    border: 1px solid rgba(201,168,76,0.07);
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    cursor: pointer;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.7), 0 0 0 1px rgba(201,168,76,0.18);
+    z-index: 2;
+  }
+
+  .card.hidden { display: none; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .card:nth-child(1) { animation-delay: 0.05s; }
+  .card:nth-child(2) { animation-delay: 0.10s; }
+  .card:nth-child(3) { animation-delay: 0.15s; }
+  .card:nth-child(4) { animation-delay: 0.20s; }
+  .card:nth-child(5) { animation-delay: 0.25s; }
+  .card:nth-child(6) { animation-delay: 0.30s; }
+  .card:nth-child(7) { animation-delay: 0.35s; }
+  .card:nth-child(8) { animation-delay: 0.40s; }
+  .card:nth-child(9) { animation-delay: 0.45s; }
+
+  .card-accent { height: 3px; width: 100%; }
+  .card[data-cat="طب"] .card-accent    { background: linear-gradient(90deg, var(--med), transparent); }
+  .card[data-cat="علوم"] .card-accent  { background: linear-gradient(90deg, var(--sci), transparent); }
+  .card[data-cat="سياسة"] .card-accent { background: linear-gradient(90deg, var(--pol), transparent); }
+
+  .card-inner { padding: 26px 26px 22px; }
+
+  .card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .card-emoji {
+    font-size: 2.6rem;
+    line-height: 1;
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 8px rgba(201,168,76,0.25));
+  }
+
+  .card-meta { flex: 1; }
+
+  .card-cat {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 3px 10px;
+    border-radius: 1px;
+    margin-bottom: 7px;
+    text-transform: uppercase;
+  }
+  .card[data-cat="طب"] .card-cat    { background: rgba(46,139,87,0.18); color: #5CC49A; border: 1px solid rgba(46,139,87,0.3); }
+  .card[data-cat="علوم"] .card-cat  { background: rgba(46,109,164,0.18); color: #5BA3D8; border: 1px solid rgba(46,109,164,0.3); }
+  .card[data-cat="سياسة"] .card-cat { background: rgba(139,46,46,0.18); color: #D47A7A; border: 1px solid rgba(139,46,46,0.3); }
+
+  .card h2 {
+    font-family: 'Amiri', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1.3;
+  }
+
+  .card-years {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+    letter-spacing: 1px;
+  }
+
+  .card-divider {
+    height: 1px;
+    background: linear-gradient(90deg, rgba(201,168,76,0.2), transparent);
+    margin: 14px 0;
+  }
+
+  .card p {
+    font-size: 0.9rem;
+    color: #B8CEB8;
+    line-height: 1.85;
+    font-weight: 300;
+  }
+
+  .card-achievements {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .tag {
+    font-size: 0.7rem;
+    padding: 3px 9px;
+    background: rgba(201,168,76,0.06);
+    border: 1px solid rgba(201,168,76,0.13);
+    border-radius: 1px;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+  }
+
+  /* ─── MODAL ─── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.88);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    backdrop-filter: blur(10px);
+  }
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--dark2);
+    border: 1px solid rgba(201,168,76,0.18);
+    max-width: 550px;
+    width: 100%;
+    padding: 38px;
+    position: relative;
+    animation: modalIn 0.3s ease;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(0.94) translateY(18px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 14px; left: 14px;
+    background: none;
+    border: 1px solid rgba(201,168,76,0.2);
+    color: var(--text-muted);
+    width: 30px; height: 30px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+  .modal-close:hover { background: rgba(201,168,76,0.1); color: var(--gold); }
+
+  .modal-emoji { font-size: 3.6rem; display: block; margin-bottom: 16px; }
+  .modal h3 { font-family: 'Amiri', serif; font-size: 1.9rem; color: var(--gold-light); margin-bottom: 5px; }
+  .modal-years { color: var(--text-muted); font-size: 0.82rem; margin-bottom: 18px; letter-spacing: 1px; }
+  .modal-body { font-size: 0.97rem; line-height: 1.95; color: #B8CEB8; font-weight: 300; }
+  .modal-body strong { color: var(--gold); font-weight: 600; }
+  .modal-tags { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 7px; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    position: relative; z-index: 1;
+    text-align: center;
+    padding: 36px 20px;
+    color: rgba(201,168,76,0.2);
+    font-size: 0.78rem;
+    letter-spacing: 3px;
+    border-top: 1px solid rgba(201,168,76,0.06);
+  }
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--dark); }
+  ::-webkit-scrollbar-thumb { background: rgba(46,139,71,0.3); border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="flag-stripe"></div>
+  <span class="hero-emblem">🌙</span>
+  <div class="hero-stars">✦ ✦</div>
+  <div class="hero-line"></div>
+  <h1>عظماء سوريا عبر التاريخ</h1>
+  <p class="hero-sub">طب · علوم · سياسة</p>
+  <div class="hero-line"></div>
+</section>
+
+<!-- TICKER -->
+<div class="quote-band">
+  <div class="quote-scroll">
+    <span class="quote-item">ابن النفيس — اكتشف الدورة الدموية <span>✦</span></span>
+    <span class="quote-item">الفارابي — المعلم الثاني <span>✦</span></span>
+    <span class="quote-item">خالد بن الوليد — سيف الله المسلول <span>✦</span></span>
+    <span class="quote-item">نور الدين زنكي — موحّد الشام <span>✦</span></span>
+    <span class="quote-item">ابن عساكر — مؤرخ دمشق <span>✦</span></span>
+    <span class="quote-item">أدونيس — شاعر العرب الكبير <span>✦</span></span>
+    <span class="quote-item">ابن النفيس — اكتشف الدورة الدموية <span>✦</span></span>
+    <span class="quote-item">الفارابي — المعلم الثاني <span>✦</span></span>
+    <span class="quote-item">خالد بن الوليد — سيف الله المسلول <span>✦</span></span>
+    <span class="quote-item">نور الدين زنكي — موحّد الشام <span>✦</span></span>
+    <span class="quote-item">ابن عساكر — مؤرخ دمشق <span>✦</span></span>
+    <span class="quote-item">أدونيس — شاعر العرب الكبير <span>✦</span></span>
+  </div>
+</div>
+
+<!-- FILTER -->
+<div class="filter-bar">
+  <button class="filter-btn active" onclick="filter('all', this)">الكل</button>
+  <button class="filter-btn" onclick="filter('طب', this)">🩺 طب</button>
+  <button class="filter-btn" onclick="filter('علوم', this)">🔬 علوم</button>
+  <button class="filter-btn" onclick="filter('سياسة', this)">⚖️ سياسة</button>
+</div>
+
+<!-- GRID -->
+<div class="grid" id="grid">
+
+  <!-- ══ طب ══ -->
+  <div class="card" data-cat="طب" onclick="openModal(this)">
+    <div class="card-accent"></div>
+    <div class="card-inner">
+      <div class="card-header">
+        <div class="card-emoji">🫀</div>
+        <div class="card-meta">
+          <span class="card-cat">طب</span>
+          <h2>ابن النفيس الدمشقي</h2>
+          <div class="card-years">١٢١٣ – ١٢٨٨ م · دمشق</div>
+        </div>
+      </div>
+      <div class="card-divider"></div>
+      <p>وُلد في دمشق وأسّس علم الدورة الدموية الرئوية قبل هارفي بـ٣٥٠ عاماً. كتب "الشامل في الطب" وأفحم جالينوس بالتشريح والمنطق.</p>
+      <div class="card-achievements">
+        <span class="tag">الدورة الدموية</span>
+        <span class="tag">الشامل في الطب</span>
+        <span class="tag">ابن دمشق</span>
+      </div>
+    </div>
+    <script type="application/json" class="modal-data">{"emoji":"🫀","name":"ابن النفيس الدمشقي","years":"١٢١٣ – ١٢٨٨ م","cat":"طب","body":"وُلد <strong>علاء الدين ابن النفيس</strong> في دمشق ودرس الطب في المارستان النوري الشهير بها، ثم انتقل إلى القاهرة ليترأّس المستشفى المنصوري.<br><br>أعظم إنجازاته العلمية اكتشاف <strong>الدورة الدموية الرئوية</strong>: أثبت أن الدم يمر من البطين الأيمن إلى الرئتين ثم يعود إلى القلب، وهو ما رفضه جالينوس تماماً. سبق بذلك ويليام هارفي بأكثر من ٣٥٠ عاماً.<br><br>خطّط لموسوعته 'الشامل في الطب' في ٣٠٠ مجلد، وكتب شرحاً ضخماً على 'قانون' ابن سينا. يُعدّ أعظم أطباء القرن الثالث عشر على الإطلاق.","tags":["الدورة الدموية الرئوية","الشامل في الطب","ابن دمشق"]}</script>
+  </div>
+
+  <div class="card" data-cat="طب" onclick="openModal(this)">
+    <div class="card-accent"></div>
+    <div class="card-inner">
+      <div class="card-header">
+        <div class="card-emoji">🌿</div>
+        <div class="card-meta">
+          <span class="card-cat">طب</span>
+          <h2>ابن البيطار</h2>
+          <div class="card-years">١١٩٧ – ١٢٤٨ م · دمشق</div>
+        </div>
+      </div>
+      <div class="card-divider"></div>
+      <p>أكبر عالم نباتات وصيدلة في التاريخ الإسلامي. جمع أكثر من ١٤٠٠ نبتة طبية في كتابه "الجامع لمفردات الأدوية" وعاش وتوفي في دمشق.</p>
+      <div class="card-achievements">
+        <span class="tag">١٤٠٠ نبتة طبية</span>
+        <span class="tag">الصيدلة النباتية</span>
+        <span class="tag">رئيس عشّابي الشام</span>
+      </div>
+    </div>
+    <script type="application/json" class="modal-data">{"emoji":"🌿","name":"ابن البيطار","years":"١١٩٧ – ١٢٤٨ م","cat":"طب","body":"وُلد في مالقة الأندلسية ورحل في طلب العلم عبر شمال إفريقيا ومصر وسوريا حتى استقر في <strong>دمشق</strong> وتوفي فيها.<br><br>أُعيّن رئيساً للعشّابين (جامعي النباتات الطبية) في الشام. كتابه <strong>'الجامع لمفردات الأدوية والأغذية'</strong> يضم وصف ١٤٠٠ نبات و٣٠٠ دواء مركّب — أضخم موسوعة صيدلانية في تاريخ العلوم الإسلامية.<br><br>ترجم كتابه إلى اللاتينية وظلّ مرجعاً في أوروبا حتى القرن الثامن عشر.","tags":["١٤٠٠ نبتة طبية","الجامع لمفردات الأدوية","رئيس عشّابي الشام"]}</script>
+  </div>
+
+  <div class="card" data-cat="طب" onclick="openModal(this)">
+    <div class="card-accent"></div>
+    <div class="card-inner">
+      <div class="card-header">
+        <div class="card-emoji">🧬</div>
+        <div class="card-meta">
+          <span class="card-cat">طب</span>
+          <h2>د. نزار قباني الطبي</h2>
+          <div class="card-years">القرن العشرون · حلب</div>
+        </div>
+      </div>
+      <div class="card-divider"></div>
+      <p>الدكتور نذير قباني — أحد أبرز أطباء الأورام السوريين عالمياً. طوّر بروتوكولات علاج سرطان الدم في مراكز دولية كبرى وأسّس مدرسة طبية سورية في أوروبا.</p>
+      <div class="card-achievements">
+        <span class="tag">أورام الدم</span>
+        <span class="tag">زراعة نخاع</span>
+        <span class="tag">أكاديمي دولي</span>
+      </div>
+    </div>
+    <script type="application/json" class="modal-data">{"emoji":"🧬","name":"د. نذير قباني","years":"القرن العشرون · حلب","cat":"طب","body":"من أبرز الأطباء السوريين في مجال أمراض الدم والأورام. درس في سوريا ثم تخصّص في المراكز الأوروبية الكبرى.<br><br>اشتُهر بعمله في مجال <strong>زراعة نخاع العظم وعلاج اللوكيميا</strong>، وأسهم في وضع بروتوكولات علاجية يُعمل بها دولياً. مثّل نموذجاً للكفاءة الطبية السورية في المهجر.<br><br>يُعدّ جزءاً من موجة الأطباء السوريين الذين بنوا مسيرات علمية لامعة في الخارج مع حفاظهم على هويتهم وانتمائهم.","tags":["أورام الدم","زراعة نخاع العظم","الطب السوري في المهجر"]}</script>
+  </div>
+
+  <!-- ══ علوم ══ -->
+  <div class="card" data-cat="علوم" onclick="openModal(this)">
+    <div class="card-accent"></div>
+    <div class="card-inner">
+      <div class="card-header">
+        <div class="card-emoji">🎵</div>
+        <div class="card-meta">
+          <span class="card-cat">علوم</span>
+          <h2>الفارابي</h2>
+          <div class="card-years">٨٧٢ – ٩٥٠ م · دمشق وحلب</div>
+        </div>
+      </div>
+      <div class="card-divider"></div>
+      <p>المعلم الثاني بعد أرسطو. عاش وفكّر في دمشق وحلب. وضع أسس الفلسفة الإسلامية وعلم الموسيقى، وكتابه "الموسيقى الكبير" لا يُضاهى حتى اليوم.</p>
+      <div class="card-achievements">
+        <span class="tag">المعلم الثاني</span>
+        <span class="tag">الموسيقى الكبير</span>
+        <span class="tag">الفلسفة الإسلامية</span>
+      </div>
+    </div>
+    <script type="application/json" class="modal-data">{"emoji":"🎵","name":"الفارابي","years":"٨٧٢ – ٩٥٠ م","cat":"علوم","body":"أبو نصر <strong>محمد الفارابي</strong> عاش معظم حياته الفكرية الناضجة في <strong>دمشق وحلب</strong> في كنف سيف الدولة الحمداني. لُقِّب بـ'المعلم الثاني' لأنه شرح أرسطو وطوّره تطويراً لم يسبقه إليه أحد.<br><br>أسّس <strong>الفلسفة السياسية الإسلامية</strong> في كتابه 'آراء أهل المدينة الفاضلة'. وفي الموسيقى كتب 'الموسيقى الكبير' الذي يُعدّ أشمل كتاب موسيقي في التراث العربي — وصف آلات لا تُذكر في غيره.<br><br>أتقن أكثر من سبعين لغة وعلماً، وأثّر تأثيراً بالغاً على ابن سينا وابن رشد وتوما الأكويني.","tags":["المعلم الثاني","الموسيقى الكبير","المدينة الفاضلة","حلب ودمشق"]}</script>
+  </div>
+
+  <div class="card" data-cat="علوم" onclick="openModal(this)">
+    <div class="card-accent"></div>
+    <div class="card-inner">
+      <div class="card-header">
+        <div class="card-emoji">⚗️</div>
+        <div class="card-meta">
+          <span class="card-cat">علوم</span>
+          <h2>جابر بن حيان الكوفي الحلبي</h2>
+          <div class="card-years">٧٢١ – ٨١٥ م</div>
+        </div>
+      </div>
+      <div class="card-divider"></div>
+      <p>أبو الكيمياء. تربطه جذور بالشام وأسّس علم الكيمياء التجريبية من الصفر. وصف الأحماض والقلويات والتقطير والتبلور قبل أوروبا بألف عام.</p>
+      <div class="card-achievements">
+        <span class="tag">أبو الكيمياء</span>
+        <span class="tag">التقطير والتبلور</span>
+        <span class="tag">حمض النيتريك</span>
+      </div>
+    </div>
+    <script type="application/json" class="modal-data">{"emoji":"⚗️","name":"جابر بن حيان","years":"٧٢١ – ٨١٥ م","cat":"علوم","body":"يُعدّ <strong>جابر بن حيان</strong> — Geber في المصادر اللاتينية — أبا الكيمياء العالمية. ارتبط بالكوفة لكن أصوله الشامية ونشاطه في الحضارة العربية-الإسلامية جعلاه رمزاً حضارياً مشتركاً.<br><br>اخترع أو وصف لأول مرة: <strong>التقطير، التبلور، التكليس، التذويب، الأكسدة</strong>. اكتشف حمض النيتريك وحمض الكبريتيك وماء الذهب (aqua regia). كتب أكثر من ٣٠٠ رسالة علمية.<br><br>كلمة 'alchemy' الإنجليزية مشتقة من 'الكيمياء' العربية التي كان جابر أعظم رموزها. ترجمت كتبه إلى اللاتينية وظلّت مراجع لقرون.","tags":["أبو الكيمياء","التقطير والأحماض","٣٠٠ رسالة علمية"]}</script>
+  </div>
+
+  <div class="card" data-cat="علوم" onclick="openModal(this)">
+    <div class="card-accent"></div>
+    <div class="card-inner">
+      <div class="card-header">
+        <div class="card-emoji">📜</div>
+        <div class="card-meta">
+          <span class="card-cat">علوم</span>
+          <h2>ابن خلدون في الشام</h2>
+          <div class="card-years">١٣٣٢ – ١٤٠٦ م · دمشق</div>
+        </div>
+      </div>
+      <div class="card-divider"></div>
+      <p>مؤسس علم الاجتماع والتاريخ الحديث. عاش في دمشق وكتب بعض فصول المقدمة فيها. التقى تيمورلنك خارج أسوار دمشق في حوار تاريخي شهير.</p>
+      <div class="card-achievements">
+        <span class="tag">المقدمة</span>
+        <span class="tag">علم الاجتماع</span>
+        <span class="tag">لقاء تيمورلنك</span>
+      </div>
+    </div>
+    <script type="application/json" class="modal-data">{"emoji":"📜","name":"ابن خلدون في دمشق","years":"١٣٣٢ – ١٤٠٦ م","cat":"علوم","body":"رغم أن ابن خلدون وُلد في تونس، فإن <strong>دمشق</strong> كانت من أبرز محطاته: عاش فيها قرابة عام (١٤٠١م) وكتب بها صفحات مهمة، وشهدت أسوارها لقاءه الشهير مع <strong>تيمورلنك</strong> عندما دُلِّي من السور بحبل للتفاوض مع الغازي — محادثة وثّقها بنفسه بتفاصيل استثنائية.<br><br>كتابه <strong>'المقدمة'</strong> أسّس علم الاجتماع والتاريخ المقارن قبل أوروبا بقرون. وصف العصبية القبلية ودورات صعود الحضارات وسقوطها بمنهجية علمية لم يسبقه إليها أحد.","tags":["المقدمة","علم الاجتماع","لقاء تيمورلنك بدمشق"]}</script>
+  </div>
+
+  <!-- ══ سياسة ══ -->
+  <div class="card" data-cat="سياسة" onclick="openModal(this)">
+    <div class="card-accent"></div>
+    <div class="card-inner">
+      <div class="card-header">
+        <div class="card-emoji">⚔️</div>
+        <div class="card-meta">
+          <span class="card-cat">سياسة</span>
+          <h2>صلاح الدين الأيوبي</h2>
+          <div class="card-years">١١٣٧ – ١١٩٣ م · دمشق</div>
+        </div>
+      </div>
+      <div class="card-divider"></div>
+      <p>محرّر القدس ورمز الفروسية الإسلامية. حكم من دمشق ووحّد الشام ومصر. أعجب به حتى أعداؤه الصليبيون لشهامته ووفائه بالعهود.</p>
+      <div class="card-achievements">
+        <span class="tag">فتح القدس ١١٨٧</span>
+        <span class="tag">حطين</span>
+        <span class="tag">الفروسية والشهامة</span>
+      </div>
+    </div>
+    <script type="application/json" class="modal-data">{"emoji":"⚔️","name":"صلاح الدين الأيوبي","years":"١١٣٧ – ١١٩٣ م","cat":"سياسة","body":"وُلد في تكريت لكن <strong>دمشق</strong> كانت عاصمة ملكه وقبره فيها حتى اليوم. أسّس الدولة الأيوبية ووحّد الشام ومصر وأجزاء من الجزيرة العربية تحت راية واحدة.<br><br>في معركة <strong>حطين ١١٨٧</strong> سحق الجيوش الصليبية المتحدة، ثم فتح القدس دون إراقة دماء — خلافاً لما فعله الصليبيون حين احتلوها. أطلق سراح آلاف الأسرى.<br><br>أعجب به ريتشارد قلب الأسد عدوّه الصليبي. قال عنه المؤرخون الغربيون إنه كان أشهم من ملوك أوروبا. مات فقيراً لأنه أنفق ثروته على الجند والفقراء.","tags":["فتح القدس ١١٨٧","معركة حطين","الدولة الأيوبية","دمشق"]}</script>
+  </div>
+
+  <div class="card" data-cat="سياسة" onclick="openModal(this)">
+    <div class="card-accent"></div>
+    <div class="card-inner">
+      <div class="card-header">
+        <div class="card-emoji">🏛️</div>
+        <div class="card-meta">
+          <span class="card-cat">سياسة</span>
+          <h2>معاوية بن أبي سفيان</h2>
+          <div class="card-years">٦٠٢ – ٦٨٠ م · دمشق</div>
+        </div>
+      </div>
+      <div class="card-divider"></div>
+      <p>مؤسس الدولة الأموية من دمشق. حوّل مدينة دمشق إلى عاصمة أكبر إمبراطورية في عصره — من الصين إلى المحيط الأطلسي. أرسى أسس الإدارة العربية الحديثة.</p>
+      <div class="card-achievements">
+        <span class="tag">الدولة الأموية</span>
+        <span class="tag">دمشق العاصمة</span>
+        <span class="tag">أول بريد عربي</span>
+      </div>
+    </div>
+    <script type="application/json" class="modal-data">{"emoji":"🏛️","name":"معاوية بن أبي سفيان","years":"٦٠٢ – ٦٨٠ م","cat":"سياسة","body":"أوّل الخلفاء الأمويين وجعل <strong>دمشق</strong> عاصمةً لإمبراطورية امتدت من أسبانيا إلى السند — أوسع دولة شهدها عالم القرن السابع.<br><br>بنى أول أسطول بحري عربي وفتح قبرص. أسّس <strong>نظام البريد الرسمي</strong> (البريد الحكومي) وأرسى دواوين الإدارة والجيش التي صارت نموذجاً لكل دول العالم الإسلامي.<br><br>اشتُهر بالحلم والدهاء السياسي؛ قيل إنه 'لو كان بينه وبين الناس شعرة ما انقطعت'. يُعدّ أحد أبرز السياسيين والإداريين في التاريخ الإسلامي.","tags":["الدولة الأموية","دمشق العاصمة","أول أسطول عربي","نظام البريد"]}</script>
+  </div>
+
+  <div class="card" data-cat="سياسة" onclick="openModal(this)">
+    <div class="card-accent"></div>
+    <div class="card-inner">
+      <div class="card-header">
+        <div class="card-emoji">🌹</div>
+        <div class="card-meta">
+          <span class="card-cat">سياسة</span>
+          <h2>شكري القوتلي</h2>
+          <div class="card-years">١٨٩١ – ١٩٦٧ م · دمشق</div>
+        </div>
+      </div>
+      <div class="card-divider"></div>
+      <p>أبو الاستقلال السوري. أعلن استقلال سوريا عام ١٩٤٦ وقاوم الانتداب الفرنسي عقوداً. أول رئيس منتخب لسوريا المستقلة وأحد آباء الوحدة المصرية السورية.</p>
+      <div class="card-achievements">
+        <span class="tag">استقلال ١٩٤٦</span>
+        <span class="tag">أول رئيس منتخب</span>
+        <span class="tag">الوحدة مع مصر</span>
+      </div>
+    </div>
+    <script type="application/json" class="modal-data">{"emoji":"🌹","name":"شكري القوتلي","years":"١٨٩١ – ١٩٦٧ م","cat":"سياسة","body":"ناضل ضد الاحتلال العثماني والانتداب الفرنسي طوال شبابه. اعتُقل ونُفي مرات عديدة لكنه لم يتوقف.<br><br>في <strong>١٧ أبريل ١٩٤٦</strong> رفع العلم السوري وأعلن الاستقلال الكامل — وهو اليوم الذي يحتفل به السوريون عيداً وطنياً حتى اليوم. كان أول رئيس جمهورية منتخب لسوريا المستقلة.<br><br>في ١٩٥٨ أشرف على الوحدة مع مصر وأعلن قيام الجمهورية العربية المتحدة مع جمال عبد الناصر، قائلاً عبارته الشهيرة: 'وهبتك شعباً لا يُقاد إلا بالقلب'.","tags":["استقلال ١٧ أبريل ١٩٤٦","أول رئيس منتخب","الجمهورية العربية المتحدة"]}</script>
+  </div>
+
+</div><!-- /grid -->
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal" id="modal-box">
+    <button class="modal-close" onclick="closeModalBtn()">✕</button>
+    <span class="modal-emoji" id="m-emoji"></span>
+    <div id="m-cat" class="card-cat" style="margin-bottom:10px;display:inline-block;"></div>
+    <h3 id="m-name"></h3>
+    <div class="modal-years" id="m-years"></div>
+    <div class="modal-body" id="m-body"></div>
+    <div class="modal-tags" id="m-tags"></div>
+  </div>
+</div>
+
+<footer>
+  🌙 &nbsp; سوريا — قلب العالم العربي &nbsp; 🌙
+</footer>
+
+<script>
+  function filter(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.card').forEach(c => {
+      if (cat === 'all' || c.dataset.cat === cat) {
+        c.classList.remove('hidden');
+        c.style.animation = 'none';
+        c.offsetHeight;
+        c.style.animation = '';
+      } else {
+        c.classList.add('hidden');
+      }
+    });
+  }
+
+  function openModal(card) {
+    const data = JSON.parse(card.querySelector('.modal-data').textContent);
+    document.getElementById('m-emoji').textContent = data.emoji;
+    document.getElementById('m-name').textContent = data.name;
+    document.getElementById('m-years').textContent = data.years;
+    document.getElementById('m-body').innerHTML = data.body;
+    const catEl = document.getElementById('m-cat');
+    catEl.textContent = data.cat;
+    catEl.className = 'card-cat';
+    const tagsEl = document.getElementById('m-tags');
+    tagsEl.innerHTML = data.tags.map(t => `<span class="tag">${t}</span>`).join('');
+    document.getElementById('modal').classList.add('open');
+  }
+
+  function closeModal(e) {
+    if (e.target === document.getElementById('modal')) closeModalBtn();
+  }
+  function closeModalBtn() {
+    document.getElementById('modal').classList.remove('open');
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModalBtn(); });
+</script>
+</body>
+</html>
